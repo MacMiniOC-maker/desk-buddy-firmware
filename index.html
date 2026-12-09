@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Desk Buddy</title>
+<!-- tools/release.sh --promote fills in 0.1.4 and publishes this page with the firmware and a pinned copy of ESP Web Tools beside it. -->
+<script type="module" src="esp-web-tools/install-button.js"></script>
+<style>
+  :root { --glow: #33e6ff; --ink: #e9eaee; --soft: #8a90a0; --panel: #15181f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #07080b; color: var(--ink); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .eyes { display: flex; gap: 1.6rem; height: 4.5rem; margin-bottom: 1.5rem; }
+  .eyes i { width: 2.6rem; border-radius: 1.3rem; background: var(--glow); box-shadow: 0 0 1.6rem rgba(51, 230, 255, .55); animation: blink 6s infinite; }
+  @keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+  @media (prefers-reduced-motion: reduce) { .eyes i { animation: none; } }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 .5rem; }
+  h2 { font-size: 1.15rem; margin: 2.5rem 0 .75rem; color: var(--glow); }
+  p { margin: 0 0 1rem; }
+  .lead { color: var(--soft); }
+  ol, ul { padding-left: 1.4rem; margin: 0; }
+  li { margin: 0 0 1rem; padding-left: .3rem; }
+  li::marker { color: var(--glow); font-weight: 700; }
+  b { color: #fff; }
+  .install { margin: 1.5rem 0 .5rem; }
+  .install button { font: inherit; font-weight: 700; font-size: 1.15rem; color: #07080b; background: var(--glow); border: 0; border-radius: 2rem; padding: .9rem 2.2rem; cursor: pointer; box-shadow: 0 0 1.2rem rgba(51, 230, 255, .35); }
+  .install button:hover { filter: brightness(1.1); }
+  .install button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .note { background: var(--panel); border-radius: .9rem; padding: 1rem 1.1rem; margin: 1rem 0; }
+  .stripes { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: .6rem; overflow: hidden; margin: .75rem 0 1rem; max-width: 22rem; }
+  .stripes span { padding: 1.1rem 0; text-align: center; font-weight: 700; font-size: .95rem; }
+  details { background: var(--panel); border-radius: .9rem; padding: .9rem 1.1rem; margin: .75rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: .75rem 0 0; }
+  a { color: var(--glow); }
+  footer { color: var(--soft); font-size: .9rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyes" aria-hidden="true"><i></i><i></i></div>
+  <h1>Install Desk Buddy</h1>
+  <p class="lead">Put the buddy on a new board from this page. It takes about five minutes, and after that it keeps itself up to date over WiFi.</p>
+
+  <h2>You need</h2>
+  <ul>
+    <li>The board (an ESP32-2432S028R, the 2.8 inch screen).</li>
+    <li><b>Chrome</b> or <b>Edge</b> on a computer. iPhones, iPads, Safari and Firefox can't do this step.</li>
+    <li>A USB cable that carries data, like the one in the board's box. Some cables only charge.</li>
+  </ul>
+
+  <h2>1. Install</h2>
+  <ol>
+    <li>Plug the board into the computer.</li>
+    <li>Click the button, pick the board in the list (it may be called <b>USB Serial</b> or <b>CH340</b>), and click Connect.</li>
+    <li>Click Install. Keep it plugged in until it says it's done.</li>
+  </ol>
+  <div class="install">
+    <esp-web-install-button manifest="manifest.json?v=0.1.4">
+      <button slot="activate">Install Desk Buddy</button>
+      <p slot="unsupported" class="note">This browser can't install it. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
+      <p slot="not-allowed" class="note">Open this page from its https:// address to install.</p>
+    </esp-web-install-button>
+  </div>
+
+  <h2>2. Check the screen</h2>
+  <p>The board restarts and asks <b>"Does this look right?"</b> above four stripes. Right looks like this:</p>
+  <div class="stripes" aria-hidden="true">
+    <span style="background:#f00;color:#fff">red</span><span style="background:#0f0;color:#000">green</span><span style="background:#00f;color:#fff">blue</span><span style="background:#fff;color:#000">white</span>
+  </div>
+  <ol>
+    <li>If every stripe matches its name and the words aren't back to front: <b>hold your finger on the screen</b> for two seconds. Upside down is fine; you can flip it later.</li>
+    <li>If the screen is blank, white or scrambled, the words are back to front, or the colours don't match: <b>tap the screen once</b> and wait a few seconds. It restarts with the next screen type. Keep going until it looks right, then hold.</li>
+  </ol>
+  <p class="lead">Boards sold under this name come with different screens, and the board can't tell which one it has. That's why you pick.</p>
+
+  <h2>3. Set up touch</h2>
+  <p>White dots appear one at a time in the corners. Tap each one with a fingernail or the stylus. If you miss this, it asks again the next time it starts.</p>
+
+  <h2>4. Get it online</h2>
+  <p>On your phone, scan the code on the screen, or open WiFi settings and join <b>DeskBuddy-Setup</b>. Pick your home WiFi, type its password and your town, and save. The buddy wakes up with the weather for your town.</p>
+
+  <h2>If something goes wrong</h2>
+  <details>
+    <summary>The board isn't in the list</summary>
+    <p>Try another cable first; this is usually a charge-only cable. Then try another USB port. On Windows, install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">CH340 driver</a> and restart the browser. On a Mac, if it asks to allow a driver, allow it in System Settings, Privacy &amp; Security.</p>
+  </details>
+  <details>
+    <summary>It says it failed to connect</summary>
+    <p>On the back of the board there are two small buttons. Hold <b>BOOT</b>, click Install again, and let go once it starts writing.</p>
+  </details>
+  <details>
+    <summary>None of the screen types look right</summary>
+    <p>The counter on the screen ("Type 3 of 10") goes back to 1 after the last one. If none of them look right, this board has a screen the buddy doesn't know yet. Tell whoever sent you this page.</p>
+  </details>
+  <details>
+    <summary>It's upside down</summary>
+    <p>Tap the <b>Flip</b> button on the WiFi setup screen. Later, it's on the About screen: tap the bottom edge of the screen to show the bar, then tap <b>&gt;</b> until you get there.</p>
+  </details>
+  <details>
+    <summary>I kept the wrong screen type, or want to start over</summary>
+    <p>Install again from this page. Every install starts fresh: the buddy forgets its WiFi and settings, and the screen check comes back.</p>
+  </details>
+
+  <footer>Desk Buddy 0.1.4</footer>
+</main>
+</body>
+</html>
